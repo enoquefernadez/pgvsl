@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Os Manuscritos de Enoque</title>
+<meta name="description" content="Descubra o texto bíblico que foi apagado da história durante mais de 1600 anos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════
+   CONFIG — ALTERE AQUI O TEMPO DO BOTÃO
+   ═══════════════════════════════════ */
+/* O tempo é controlado via JavaScript
+   na variável BUTTON_DELAY_SECONDS
+   no final deste ficheiro.
+   Valor actual: 600 (10 minutos).
+   Altere para o valor desejado. */
+
+/* ═══════════════════════════════════
+   VARIABLES
+   ═══════════════════════════════════ */
+:root {
+  --bg: #040410;
+  --gold: #c9a84c;
+  --gold-soft: rgba(201,168,76,0.65);
+  --gold-dim: rgba(201,168,76,0.18);
+  --gold-glow: rgba(201,168,76,0.08);
+  --crimson: #a87cc4;
+  --text-h: #f5f0e8;
+  --text-b: #c8bfa8;
+  --text-dim: rgba(200,191,168,0.45);
+  --font-display: 'IM Fell English', serif;
+  --font-label: 'Philosopher', serif;
+  --font-body: 'Crimson Pro', serif;
+}
+
+/* ═══════════════════════════════════
+   RESET
+   ═══════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--text-b);
+  font-family:var(--font-body);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ═══════════════════════════════════
+   ATMOSPHERE
+   ═══════════════════════════════════ */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 700px 500px at 20% 15%, rgba(13,74,74,0.06), transparent),
+    radial-gradient(ellipse 500px 400px at 80% 60%, rgba(26,10,61,0.05), transparent);
+}
+
+/* grain overlay */
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ═══════════════════════════════════
+   MAIN CONTAINER
+   ═══════════════════════════════════ */
+.vsl-page{
+  position:relative;z-index:1;
+  width:100%;max-width:820px;
+  margin:0 auto;
+  padding:2.5rem 1.5rem;
+  display:flex;flex-direction:column;
+  align-items:center;
+  min-height:100vh;
+  justify-content:center;
+}
+
+/* ═══════════════════════════════════
+   HEADLINE AREA
+   ═══════════════════════════════════ */
+.vsl-eyebrow{
+  font-family:var(--font-label);
+  font-size:0.75rem;
+  color:var(--crimson);
+  letter-spacing:0.45em;
+  text-transform:uppercase;
+  text-align:center;
+  margin-bottom:1.5rem;
+  opacity:0;
+  animation:fadeIn 0.8s ease 0.3s forwards;
+}
+
+.vsl-headline{
+  font-family:var(--font-display);
+  font-size:clamp(1.6rem, 5vw, 2.8rem);
+  color:var(--text-h);
+  text-align:center;
+  line-height:1.25;
+  margin-bottom:1.2rem;
+  text-shadow:0 0 50px rgba(201,168,76,0.18);
+  opacity:0;
+  animation:fadeIn 0.8s ease 0.5s forwards;
+}
+
+.vsl-subheadline{
+  font-family:var(--font-body);
+  font-size:clamp(0.95rem, 2.5vw, 1.12rem);
+  color:var(--text-b);
+  text-align:center;
+  max-width:600px;
+  line-height:1.8;
+  margin-bottom:2.5rem;
+  opacity:0.85;
+  opacity:0;
+  animation:fadeIn 0.8s ease 0.7s forwards;
+}
+
+/* ═══════════════════════════════════
+   VIDEO CONTAINER
+   ═══════════════════════════════════ */
+.vsl-video-container{
+  width:100%;max-width:740px;
+  opacity:0;
+  animation:fadeIn 0.8s ease 0.9s forwards;
+}
+
+.vsl-frame{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  background:#000;
+  border:1px solid var(--gold-dim);
+  box-shadow:
+    0 12px 80px rgba(0,0,0,0.6),
+    0 0 100px var(--gold-glow);
+}
+
+.vsl-ratio{
+  position:relative;
+  width:100%;
+  padding-bottom:56.25%;
+}
+
+.vsl-ratio iframe,
+.vsl-ratio video{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  border:none;
+}
+
+/* overlay */
+.vsl-overlay{
+  position:absolute;inset:0;z-index:5;
+  cursor:pointer;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:0.8rem;
+  background:rgba(4,4,16,0.5);
+  transition:opacity 0.5s ease;
+}
+.vsl-overlay.hidden{opacity:0;pointer-events:none}
+
+.vsl-play{
+  width:72px;height:72px;border-radius:50%;
+  background:rgba(201,168,76,0.1);
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s ease;
+  backdrop-filter:blur(6px);
+  position:relative;
+}
+.vsl-play::before{
+  content:'';position:absolute;inset:-10px;
+  border-radius:50%;border:1px solid rgba(201,168,76,0.2);
+  animation:pulse 2.8s ease-in-out infinite;
+}
+.vsl-play:hover{
+  background:rgba(201,168,76,0.22);
+  transform:scale(1.08);
+}
+.vsl-tri{
+  width:0;height:0;border-style:solid;
+  border-width:10px 0 10px 18px;
+  border-color:transparent transparent transparent var(--gold);
+  margin-left:3px;
+}
+.vsl-overlay-label{
+  font-family:var(--font-label);
+  font-size:0.72rem;letter-spacing:0.25em;
+  color:var(--gold-soft);text-transform:uppercase;
+}
+
+/* meta line under video */
+.vsl-meta{
+  text-align:center;margin-top:0.5rem;
+  font-family:var(--font-label);
+  font-size:0.68rem;color:var(--text-dim);
+  letter-spacing:0.12em;
+}
+
+/* ═══════════════════════════════════
+   CTA BUTTON (HIDDEN INITIALLY)
+   ═══════════════════════════════════ */
+.vsl-cta-wrap{
+  margin-top:2.5rem;
+  text-align:center;
+  opacity:0;
+  transform:translateY(16px);
+  pointer-events:none;
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.vsl-cta-wrap.show{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+.vsl-cta{
+  display:inline-block;
+  background:linear-gradient(135deg, var(--gold), #a88832);
+  color:#0a0820;
+  font-family:var(--font-label);
+  font-weight:700;
+  font-size:1.08rem;
+  letter-spacing:0.08em;
+  padding:1.15rem 3rem;
+  border-radius:12px;
+  text-decoration:none;
+  cursor:pointer;border:none;
+  transition:transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow:0 6px 35px rgba(201,168,76,0.35);
+  position:relative;
+  overflow:hidden;
+}
+.vsl-cta:hover{
+  transform:translateY(-3px) scale(1.02);
+  box-shadow:0 10px 50px rgba(201,168,76,0.5);
+}
+
+/* shimmer effect on button */
+.vsl-cta::after{
+  content:'';
+  position:absolute;
+  top:0;left:-100%;
+  width:60%;height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition:none;
+  animation:shimmer 3s ease-in-out infinite;
+  animation-delay:1s;
+}
+
+.vsl-cta-sub{
+  display:block;
+  font-family:var(--font-label);
+  font-size:0.72rem;
+  color:var(--text-dim);
+  letter-spacing:0.12em;
+  margin-top:0.8rem;
+}
+
+/* ═══════════════════════════════════
+   FOOTER MINIMAL
+   ═══════════════════════════════════ */
+.vsl-footer{
+  margin-top:3rem;
+  text-align:center;
+  font-family:var(--font-label);
+  font-size:0.62rem;
+  color:var(--text-dim);
+  letter-spacing:0.15em;
+  opacity:0;
+  animation:fadeIn 0.6s ease 1.2s forwards;
+}
+
+/* ═══════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════ */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:0.4}
+  50%{transform:scale(1.3);opacity:0}
+}
+@keyframes shimmer{
+  0%{left:-100%}
+  50%,100%{left:150%}
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════ */
+@media(max-width:600px){
+  .vsl-page{padding:1.8rem 1rem}
+  .vsl-play{width:60px;height:60px}
+  .vsl-tri{border-width:8px 0 8px 15px}
+  .vsl-cta{padding:1rem 2rem;font-size:1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="vsl-page">
+
+  <!-- HEADLINE -->
+  <p class="vsl-eyebrow">Apresentação exclusiva</p>
+
+  <h1 class="vsl-headline">
+    Citado no Novo Testamento.<br>
+    Aceite Durante Séculos.<br>
+    Depois, Apagado da História.
+  </h1>
+
+  <p class="vsl-subheadline">
+    Veja este vídeo até ao final e descubra o que o texto mais 
+    censurado da história religiosa revela — e por que motivo foi 
+    escondido de si durante mais de 1.600 anos.
+  </p>
+
+  <!-- VIDEO -->
+  <div class="vsl-video-container">
+    <div class="vsl-frame">
+      <div class="vsl-ratio">
+
+        <!-- ════════════════════════════════════════
+             INSERIR VÍDEO AQUI
+             
+             YouTube:
+             <iframe data-src="https://www.youtube.com/embed/SEU_ID?rel=0&modestbranding=1" 
+                     src="about:blank" allowfullscreen></iframe>
+             
+             Vimeo:
+             <iframe data-src="https://player.vimeo.com/video/SEU_ID"
+                     src="about:blank" allowfullscreen></iframe>
+             
+             MP4:
+             <video id="vslVideo" controls preload="metadata">
+               <source src="seu-video.mp4" type="video/mp4">
+             </video>
+             ════════════════════════════════════════ -->
+
+        <!-- OVERLAY -->
+        <div class="vsl-overlay" id="vslOverlay" onclick="startVSL()">
+          <div class="vsl-play"><div class="vsl-tri"></div></div>
+          <span class="vsl-overlay-label">Assistir agora</span>
+        </div>
+
+      </div>
+    </div>
+    <p class="vsl-meta">🔇 Active o som para a experiência completa</p>
+  </div>
+
+  <!-- CTA (HIDDEN — appears after configured time) -->
+  <div class="vsl-cta-wrap" id="ctaWrap">
+    <a href="oferta.html" class="vsl-cta" id="ctaBtn">
+      Quero Aceder aos Manuscritos →
+    </a>
+    <span class="vsl-cta-sub">Oferta especial disponível por tempo limitado</span>
+  </div>
+
+  <!-- FOOTER -->
+  <p class="vsl-footer">© 2025 Os Manuscritos de Enoque — Todos os direitos reservados</p>
+
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   CONFIGURAÇÃO — ALTERE O TEMPO AQUI
+   ═══════════════════════════════════════════
+   Tempo em SEGUNDOS para o botão aparecer.
+   Exemplos:
+   300  = 5 minutos
+   420  = 7 minutos
+   600  = 10 minutos
+   900  = 15 minutos
+   ═══════════════════════════════════════════ */
+const BUTTON_DELAY_SECONDS = 600;
+
+/* ═══════════════════════════════════════════
+   LÓGICA
+   ═══════════════════════════════════════════ */
+let vslStarted = false;
+let buttonTimer = null;
+
+function startVSL() {
+  const overlay = document.getElementById('vslOverlay');
+  const wrap = overlay.closest('.vsl-ratio');
+
+  // iframe (YouTube/Vimeo)
+  const iframe = wrap.querySelector('iframe');
+  if (iframe && iframe.dataset.src) {
+    iframe.src = iframe.dataset.src + 
+      (iframe.dataset.src.includes('?') ? '&' : '?') + 'autoplay=1';
+  }
+
+  // HTML5 video
+  const video = wrap.querySelector('video');
+  if (video) video.play();
+
+  // hide overlay
+  overlay.classList.add('hidden');
+  setTimeout(() => { overlay.style.display = 'none'; }, 500);
+
+  // start button timer (only once)
+  if (!vslStarted) {
+    vslStarted = true;
+    buttonTimer = setTimeout(() => {
+      document.getElementById('ctaWrap').classList.add('show');
+    }, BUTTON_DELAY_SECONDS * 1000);
+  }
+}
+</script>
+</body>
+</html>
